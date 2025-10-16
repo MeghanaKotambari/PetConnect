@@ -27,6 +27,7 @@ const AdoptMePage = () => {
 
   // Submit adoption request
   const handleSubmit = async (e) => {
+    
     e.preventDefault();
 
     if (!pet?._id) {
