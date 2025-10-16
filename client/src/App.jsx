@@ -17,7 +17,7 @@ function App() {
          <Route path="/landing" element={< LandingPage/>} />
       
 
-        <Route path="/addpet" element={<AddPetPage />} />
+        <Route path="/add-pet" element={<AddPetPage />} />
         <Route path="/explore" element={<PetExplorePage />} />
         <Route path="/adopt/:id" element={<AdoptMePage />} />
 

@@ -1,10 +1,13 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Bounce, toast } from "react-toastify";
+
+import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 
+
+
 const AddPetPage = () => {
-  const navigate=useNavigate();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     petName: "",
     petType: "",
@@ -40,25 +43,19 @@ const AddPetPage = () => {
     try {
       const response = await fetch(
         "https://api.cloudinary.com/v1_1/dyp7pxrli/image/upload",
-        {
-          method: "POST",
-          body: cloudData,
-        }
+        { method: "POST", body: cloudData }
       );
       const data = await response.json();
-      setFormData((prev) => ({ ...prev, petImage: data.secure_url }));
-      alert("✅ Image uploaded successfully!");
-      navigate("/explore");
 
-      toast.success(response.data.message, {
-          position: "top-right",
-          autoClose: 5000,
-          theme: "dark",
-          transition: Bounce,
-        });
+      if (data.secure_url) {
+        setFormData((prev) => ({ ...prev, petImage: data.secure_url }));
+        
+      } else {
+        throw new Error("Image upload failed");
+      }
     } catch (error) {
       console.error("Image upload failed:", error);
-      alert("❌ Image upload failed!");
+      
     } finally {
       setUploadingImage(false);
     }
@@ -68,12 +65,17 @@ const AddPetPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!formData.petImage) {
+      
+      return;
+    }
+
     try {
       const res = await axios.post("http://localhost:3000/api/pet/createpost", formData);
-      alert("🐾 Pet added successfully!");
+      
       console.log(res.data);
 
-      // reset form after success
+      // reset form
       setFormData({
         petName: "",
         petType: "",
@@ -87,9 +89,11 @@ const AddPetPage = () => {
         petOwnerContact: "",
         petOwnerAddress: "",
       });
+
+      navigate("/explore"); // redirect to explore after success
     } catch (error) {
       console.error("Error adding pet:", error);
-      alert("Failed to add pet 😿");
+      
     }
   };
 

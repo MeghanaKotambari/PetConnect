@@ -48,7 +48,7 @@ const LandingPage = () => {
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-6 mt-4">
-            <button oonClick={()=>navigate("/addpet")}className="bg-[#A7F3D0] hover:bg-[#8FE9BE] text-[#374151] py-3 px-8 rounded-2xl font-bold shadow-md hover:shadow-xl transition-all transform hover:-translate-y-1 hover:scale-105">
+            <button onClick={()=>navigate("/add-pet")}className="bg-[#A7F3D0] hover:bg-[#8FE9BE] text-[#374151] py-3 px-8 rounded-2xl font-bold shadow-md hover:shadow-xl transition-all transform hover:-translate-y-1 hover:scale-105">
               Add Pet
             </button>
             <button onClick={()=>navigate("/explore")}className="bg-[#FFB74D] hover:bg-[#ffa726] text-white py-3 px-8 rounded-2xl font-bold shadow-md hover:shadow-xl transition-all transform hover:-translate-y-1 hover:scale-105">
